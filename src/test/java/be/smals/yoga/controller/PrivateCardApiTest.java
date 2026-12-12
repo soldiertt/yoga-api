@@ -9,17 +9,19 @@ import static org.mockito.Mockito.when;
 
 import be.smals.yoga.entity.UserCard;
 import be.smals.yoga.entity.YogaUser;
+import be.smals.yoga.model.CardProperties;
 import be.smals.yoga.service.MailService;
 import be.smals.yoga.service.UserCardService;
 import be.smals.yoga.service.UserService;
 import jakarta.mail.MessagingException;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.ArrayList;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.core.Authentication;
@@ -44,7 +46,6 @@ class PrivateCardApiTest {
     @Mock
     private Authentication authentication;
 
-    @InjectMocks
     private PrivateCardApi privateCardApi;
 
     @BeforeEach
@@ -52,6 +53,19 @@ class PrivateCardApiTest {
         SecurityContextHolder.setContext(securityContext);
         when(securityContext.getAuthentication()).thenReturn(authentication);
         when(authentication.getName()).thenReturn("auth0|12345");
+
+        CardProperties cardProperties = new CardProperties();
+        cardProperties.getLongCard().setPrice(160.0f);
+        cardProperties.getLongCard().setCapacity(10);
+        cardProperties.getLongCard().setValidity(Period.parse("P1Y"));
+        cardProperties.getShortCard().setPrice(140.0f);
+        cardProperties.getShortCard().setCapacity(10);
+        cardProperties.getShortCard().setExpiration(LocalDate.of(2026, 12, 18));
+        cardProperties.getMediumCard().setPrice(80.0f);
+        cardProperties.getMediumCard().setCapacity(5);
+        cardProperties.getMediumCard().setExpiration(LocalDate.of(2027, 7, 6));
+
+        privateCardApi = new PrivateCardApi(userCardService, userService, mailService, cardProperties);
     }
 
     @AfterEach

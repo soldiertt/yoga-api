@@ -1,3 +1,16 @@
+cards:
+  long-card:
+    price: 160.0
+    capacity: 10
+    validity: P1Y
+  short-card:
+    price: 140.0
+    capacity: 10
+    expiration: 2027-04-16
+  medium-card:
+    price: 80.0
+    capacity: 5
+    expiration: 2027-07-06
 auth0:
   audience: https://www.yogaenpevele.fr/api
   client-name: auth0
